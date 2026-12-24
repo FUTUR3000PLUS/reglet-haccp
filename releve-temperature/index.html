@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feuille de relevé de température frigo à imprimer (HACCP) · Reglet</title>
+<meta name="description" content="Feuille de relevé de température pour frigos et congélateurs de restaurant : entrez vos appareils, imprimez le mois en A4. Gratuit, sans inscription.">
+<link rel="canonical" href="https://futur3000plus.github.io/reglet-haccp/releve-temperature/">
+<meta property="og:title" content="Feuille de relevé de température frigo à imprimer">
+<meta property="og:description" content="Entrez vos appareils, imprimez le mois en A4. Gratuit, sans inscription.">
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../core.css">
+<style>
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:28px;line-height:1.2;margin:12px 0 8px}h2{font-size:20px;margin:28px 0 8px}
+.lead{font-size:18px;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+a.btn{display:inline-block;text-decoration:none}
+#feuille h2{margin:0;font-size:18px}#feuille p{margin:2px 0 8px;font-size:13px}
+#feuille td{height:22px}#feuille th{text-align:center}#feuille td:first-child{text-align:center;font-weight:600}
+@media print{@page{size:A4 portrait;margin:9mm}main{max-width:none;padding:0}#feuille{border:0;padding:0;margin:0}
+#feuille table{font-size:8pt}#feuille td{height:6.6mm;padding:0 3px}#feuille .tw{overflow:visible}#feuille th{background:#fff}}
+</style></head><body>
+<main>
+<div class="no-print">
+<h1>Feuille de relevé de température frigo à imprimer</h1>
+<p class="lead">Une feuille A4 par mois, avec le nom de vos appareils et leur température maximale. Gratuit, sans inscription : rien ne quitte votre téléphone ou votre ordinateur.</p>
+<form class="card" id="f">
+<label class="row"><span>Établissement</span><input name="nom" placeholder="Nom du restaurant" autocomplete="organization"></label>
+<div class="two">
+<label class="row"><span>Mois</span><input name="mois" type="month" required></label>
+<label class="row"><span>Relevés par jour</span><select name="n"><option value="2">Matin et soir</option><option value="1">Un seul</option></select></label>
+</div>
+<label class="row"><span>Vos appareils, un par ligne (4 au plus par feuille)</span>
+<textarea name="app" rows="4">Chambre froide ; 3
+Frigo ligne ; 4
+Congélateur ; -18</textarea><small class="help">Nom ; température maximale en °C</small></label>
+<div class="actions"><button class="primary" type="submit">Imprimer ou enregistrer en PDF</button></div>
+</form>
+</div>
+<section class="card" id="feuille" aria-label="Aperçu de la feuille"></section>
+<div class="no-print">
+<h2>Quelle température maximale indiquer ?</h2>
+<p>L'arrêté du 21 décembre 2009 fixe une limite par denrée. Un appareil qui en contient plusieurs se règle sur la plus basse.</p>
+<div class="tw"><table>
+<tr><th>Denrée, en restaurant ou en remise directe</th><th>Maximum</th></tr>
+<tr><td>Viandes hachées, produits de la pêche frais</td><td>+2 °C</td></tr>
+<tr><td>Abats, préparations culinaires élaborées à l'avance</td><td>+3 °C</td></tr>
+<tr><td>Volailles, préparations de viandes, viandes en morceaux, autres denrées très périssables</td><td>+4 °C</td></tr>
+<tr><td>Autres denrées périssables</td><td>+8 °C</td></tr>
+<tr><td>Glaces, surgelés, viandes hachées et produits de la pêche congelés</td><td>-18 °C</td></tr>
+<tr><td>Autres denrées congelées</td><td>-12 °C</td></tr>
+</table></div>
+<p class="small">Quand le fabricant indique une température plus basse sur l'étiquette, suivez l'étiquette. Cette feuille est un modèle : votre plan de maîtrise sanitaire peut demander davantage.</p>
+<h2>Que faire si la température dépasse ?</h2>
+<p>Notez la valeur telle quelle, puis ce que vous avez fait dans la dernière colonne : contrôle à cœur, transfert dans un autre appareil, denrée jetée, frigoriste appelé. Un dépassement noté avec son action se défend mieux qu'un mois entier à +3 °C pile.</p>
+<div class="card">
+<h2 style="margin-top:0">Le même relevé, sur téléphone</h2>
+<p>La feuille papier suffit pour deux ou trois frigos. Si vous suivez aussi les réceptions, les refroidissements, les huiles et le nettoyage, Reglet HACCP réunit ces relevés dans une application qui fonctionne sans connexion et signale les écarts à la saisie. Vous imprimez le registre pour la période demandée.</p>
+<p>79 € une fois, sans abonnement. L'essai va jusqu'à 60 écritures, sans compte. Les données restent sur l'appareil : il faut donc faire des sauvegardes, et deux téléphones ne partagent pas le même registre.</p>
+<div class="actions"><a class="btn primary" href="../">Essayer Reglet HACCP</a><a class="btn" href="https://payhip.com/b/ji4W6">Acheter la licence, 79 €</a></div>
+</div>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),out=document.getElementById('feuille');
+const d=new Date();f.mois.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+try{const s=JSON.parse(localStorage.getItem('feuille-temp')||'{}');if(s.nom)f.nom.value=s.nom;if(s.app)f.app.value=s.app;if(s.n)f.n.value=s.n}catch(e){}
+const el=(t,x,a)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;Object.assign(e,a||{});return e};
+function draw(){
+ const [y,m]=(f.mois.value||'2027-01').split('-').map(Number),n=+f.n.value,days=new Date(y,m,0).getDate();
+ const ap=f.app.value.split('\n').map(l=>l.split(';').map(s=>s.trim())).filter(a=>a[0]).slice(0,4);
+ const mois=new Date(y,m-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ out.replaceChildren(el('h2','Relevé des températures · '+mois),el('p',(f.nom.value||'Établissement : ........................................')+' · Responsable : ........................................'));
+ const t=el('table'),r1=el('tr'),r2=el('tr');
+ r1.append(el('th','Jour',{rowSpan:n>1?2:1}));
+ ap.forEach(a=>{r1.append(el('th',a[0]+(a[1]?' (max '+a[1]+' °C)':''),{colSpan:n}));if(n>1)r2.append(el('th','Matin'),el('th','Soir'))});
+ r1.append(el('th','Visa',{rowSpan:n>1?2:1}),el('th','Écart et action',{rowSpan:n>1?2:1}));
+ t.append(r1);if(n>1)t.append(r2);
+ for(let i=1;i<=days;i++){const r=el('tr');r.append(el('td',i));for(let k=0;k<ap.length*n+2;k++)r.append(el('td',''));t.append(r)}
+ const w=el('div',null,{className:'tw'});w.append(t);out.append(w);
+}
+f.addEventListener('input',()=>{draw();try{localStorage.setItem('feuille-temp',JSON.stringify({nom:f.nom.value,app:f.app.value,n:f.n.value}))}catch(e){}});
+f.addEventListener('submit',e=>{e.preventDefault();draw();print()});draw();
+</script></body></html>
